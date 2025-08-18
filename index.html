@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-eval'; object-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Gridder Pro</title>
+<link rel="stylesheet" href="./assets/styles.css"/>
+</head>
+<body>
+<div id="splash" class="splash">
+  <img src="./assets/logo.png" class="splash-logo" alt="Gridder Pro"/>
+  <div class="splash-title">Gridder Pro</div>
+  <div class="splash-sub">Dynamic Grids • Modern Design Systems</div>
+</div>
+
+<div class="app" style="opacity:0">
+  <header class="app-header">
+    <div class="brand">
+      <img class="logo" src="./assets/logo.png" alt="Gridder Pro"/>
+      <div class="brand-text">
+        <h1>Gridder Pro</h1>
+        <small id="docInfo">—</small>
+      </div>
+    </div>
+    <div class="row">
+      <label class="switch" title="Toggle live preview while editing.">
+        <input id="togglePreview" type="checkbox" checked/><span></span><em>Preview</em>
+      </label>
+      <label title="How preview is rendered. 'As final' previews Guides/Overlay exactly."><span class="lbl">Preview as</span>
+        <select id="previewAs"><option value="final" selected>As final</option><option value="auto">Auto (Lines)</option></select>
+      </label>
+      <label class="switch" title="Clear previous final grid before Commit.">
+        <input id="replaceOnCommit" type="checkbox" checked/><span></span><em>Replace on Commit</em>
+      </label>
+      <button id="btnReset" class="ghost" title="Reset UI and clear guides/shapes"><img src="./assets/icons/reset.svg" class="ic"/> Reset</button>
+      <button id="btnCommit" class="primary" title="Draw the final grid">Commit</button>
+    </div>
+  </header>
+
+  <main class="card">
+    <div class="accordion">
+
+      <button class="acc-btn active" data-acc="global" title="Final output, target area, rotation, margins and minimum module."><img src="./assets/icons/global.svg" class="ic"/> Global Settings</button>
+      <section class="acc-panel open" id="acc-global">
+        <p class="help">Select **Guides** to get true Illustrator guides. **Lines** draws vectors. **Overlay** draws non‑printing vectors. Rotation is around the frame center.</p>
+        <div class="grid four">
+          <label title="Final output on Commit.">
+            Mode
+            <select id="mode">
+              <option value="guides" selected>Guides</option>
+              <option value="lines">Lines (vectors)</option>
+              <option value="overlay">Overlay (non‑printing)</option>
+            </select>
+          </label>
+          <label title="Where to apply the grid. 'Whole document' iterates all artboards.">
+            Target
+            <select id="target"><option value="active_artboard" selected>Active artboard</option><option value="document">Whole document</option></select>
+          </label>
+          <label title="Rotate the grid around the frame center.">
+            Angle (°)<input id="angle" type="number" step="0.1" value="0"/>
+          </label>
+          <label title="Unit used for margins only.">
+            Units
+            <select id="units"><option selected>pt</option><option>px</option><option>mm</option><option>cm</option><option>in</option></select>
+          </label>
+        </div>
+
+        <div class="grid four">
+          <label title="Top margin from the artboard edge.">Top <input id="mTop" type="number" min="0" step="1" value="36"/></label>
+          <label title="Right margin from the artboard edge.">Right <input id="mRight" type="number" min="0" step="1" value="36"/></label>
+          <label title="Bottom margin from the artboard edge.">Bottom <input id="mBottom" type="number" min="0" step="1" value="48"/></label>
+          <label title="Left margin from the artboard edge.">Left <input id="mLeft" type="number" min="0" step="1" value="36"/></label>
+        </div>
+
+        <div class="grid three">
+          <label class="w2" title="Smallest allowed module (px). Auto‑reduce lowers counts; Strict throws an error if impossible.">
+            Min module (px) <input id="minModulePx" type="number" min="1" step="1" value="8"/>
+          </label>
+          <label title="Auto‑reduce counts vs. strict error when modules are smaller than Min module.">
+            Strict cull
+            <select id="strictCull"><option value="auto">Auto‑reduce</option><option value="strict">Strict (fail if too small)</option></select>
+          </label>
+        </div>
+      </section>
+
+      <button class="acc-btn" data-acc="presets" title="Curated systems from Swiss, editorial and web."><img src="./assets/icons/presets.svg" class="ic"/> Preset Library</button>
+      <section class="acc-panel" id="acc-presets">
+        <p class="help">Pick a system; it applies instantly. Save or import your JSON.</p>
+        <div class="row">
+          <label title="Applies a preset to the full frame cell.">
+            Apply to all cells
+            <select id="applyAll"></select>
+          </label>
+          <button id="btnExport" class="ghost" title="Export your custom presets.">Export Customs</button>
+          <button id="btnImport" class="ghost" title="Import custom presets.">Import Customs</button>
+        </div>
+      </section>
+
+      <button class="acc-btn" data-acc="layout" title="Override preset counts/gutters without changing the system."><img src="./assets/icons/layout.svg" class="ic"/> Layout Overrides</button>
+      <section class="acc-panel" id="acc-layout">
+        <div class="grid four">
+          <label title="Number of columns (override).">Columns <input id="cols" type="number" min="0" step="1" placeholder="e.g. 12"/></label>
+          <label title="Number of rows (override).">Rows <input id="rows" type="number" min="0" step="1" placeholder="e.g. 8"/></label>
+          <label title="Horizontal column gutter.">Col gutter <input id="colGutter" type="number" min="0" step="1" placeholder="24"/></label>
+          <label title="Vertical row gutter.">Row gutter <input id="rowGutter" type="number" min="0" step="1" placeholder="24"/></label>
+        </div>
+      </section>
+
+      <button class="acc-btn" data-acc="dist" title="Unequal spacing via Golden, Fibonacci, Geometric or Custom ratios."><img src="./assets/icons/dist.svg" class="ic"/> Distribution & Visibility</button>
+      <section class="acc-panel" id="acc-dist">
+        <div class="grid three">
+          <label title="Sizing for columns.">Cols distribution
+            <select id="distCols"><option>Equal</option><option>Golden</option><option>Fibonacci</option><option>Geometric</option><option>Custom</option></select>
+          </label>
+          <label title="Sizing for rows.">Rows distribution
+            <select id="distRows"><option>Equal</option><option>Golden</option><option>Fibonacci</option><option>Geometric</option><option>Custom</option></select>
+          </label>
+          <label title="If On, reduces counts to honor Min module.">Auto‑fit <select id="autoFit"><option value="on">On</option><option value="off">Off</option></select></label>
+        </div>
+        <div class="grid three">
+          <label title="Geometric series start a.">Geo start (a) <input id="geoStart" type="number" step="0.1" value="1"/></label>
+          <label title="Geometric ratio r.">Geo ratio (r) <input id="geoRatio" type="number" step="0.05" value="1.25"/></label>
+          <label title="Duplicate of Min module for quick tests.">Min module (dup) <input id="minModulePx2" type="number" min="1" step="1" value="8"/></label>
+        </div>
+        <div class="grid two">
+          <label title="Comma-separated ratios for columns, e.g. 1,1,1.618,1">Custom ratios (cols) <input id="ratiosCols" placeholder="1,1,1"/></label>
+          <label title="Comma-separated ratios for rows.">Custom ratios (rows) <input id="ratiosRows" placeholder="1,1,1"/></label>
+        </div>
+      </section>
+
+      <button class="acc-btn" data-acc="opts" title="Frame outline, gutter shading, edges and baseline."><img src="./assets/icons/opts.svg" class="ic"/> Frame, Gutters & Baseline</button>
+      <section class="acc-panel" id="acc-opts">
+        <div class="grid three">
+          <label title="Draw the outer frame rectangle.">Show frame <select id="showFrame"><option value="on" selected>On</option><option value="off">Off</option></select></label>
+          <label title="Draw shaded gutters.">Show gutters <select id="showGutters"><option value="on" selected>On</option><option value="off">Off</option></select></label>
+          <label title="Limit which edges are drawn.">Draw edges <select id="drawEdges"><option value="both" selected>Both</option><option value="cols">Columns</option><option value="rows">Rows</option><option value="none">None</option></select></label>
+        </div>
+        <div class="grid three">
+          <label title="Baseline grid inside frame.">Baseline on <select id="baselineOn"><option value="on">On</option><option value="off" selected>Off</option></select></label>
+          <label title="Baseline distance.">Step <input id="baselineStep" type="number" min="1" step="1" value="12"/></label>
+          <label title="Baseline offset from the top.">Offset <input id="baselineOffset" type="number" step="1" value="0"/></label>
+        </div>
+      </section>
+
+      <button class="acc-btn" data-acc="construct" title="Classic construction overlays for proportion analysis."><img src="./assets/icons/construct.svg" class="ic"/> Construction Overlays</button>
+      <section class="acc-panel" id="acc-construct">
+        <div class="grid four">
+          <label title="Draw diagonals across the artboard.">Page diagonals <select id="cPage"><option value="off">Off</option><option value="on">On</option></select></label>
+          <label title="Draw diagonals across the inner frame (margins applied).">Frame diagonals <select id="cFrame"><option value="off">Off</option><option value="on">On</option></select></label>
+          <label title="Draw vertical & horizontal center lines of the frame.">Center cross <select id="cCenter"><option value="off">Off</option><option value="on">On</option></select></label>
+          <label title="Van de Graaf canon (1/9 & 2/9 margins).">Van de Graaf <select id="cVDG"><option value="off">Off</option><option value="on">On</option></select></label>
+        </div>
+        <div class="grid two">
+          <label title="Pack Fibonacci squares inside the frame (spiral helper).">Fibonacci squares <select id="cFibo"><option value="off">Off</option><option value="on">On</option></select></label>
+          <label title="How many Fibonacci squares to draw (2–10).">Fibo depth <input id="fiboDepth" type="number" min="2" max="10" value="6"/></label>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="toolbar">
+    <button id="btnClearGuides" class="ghost" title="Remove all guides in the document.">Clear Guides</button>
+    <button id="btnClearShapes" class="ghost" title="Remove Gridder Pro preview/final vectors.">Clear Shapes</button>
+    <span id="status" class="muted"></span>
+  </footer>
+</div>
+
+<script src="./lib/CSInterface.js"></script>
+<script src="./js/panel.js"></script>
+</body></html>
