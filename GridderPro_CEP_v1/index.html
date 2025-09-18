@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gridder Pro</title>
+    <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+    <div class="panel" id="panel-root">
+        <header class="panel__header">
+            <img src="assets/icon.png" alt="Gridder Pro" class="panel__icon" />
+            <h1 class="panel__title">Gridder Pro</h1>
+        </header>
+
+        <section class="panel__section">
+            <label for="system-select" class="field__label">System</label>
+            <select id="system-select" class="field__input">
+                <option value="isometric">Isometric</option>
+                <option value="ratio">Ratio (Fractal)</option>
+            </select>
+            <p class="field__hint">Perspective modes reserved for a future update.</p>
+        </section>
+
+        <section class="panel__section" data-system="isometric">
+            <h2 class="section__title">Isometric Grid</h2>
+            <div class="field-group">
+                <label class="field__label" for="iso-spacing">Spacing</label>
+                <div class="field__row">
+                    <input id="iso-spacing" type="number" min="0" step="0.5" class="field__input" />
+                    <select id="unit-select" class="field__input field__input--short">
+                        <option value="pt">pt</option>
+                        <option value="px">px</option>
+                        <option value="mm">mm</option>
+                        <option value="cm">cm</option>
+                        <option value="in">in</option>
+                    </select>
+                </div>
+            </div>
+            <div class="field-group">
+                <span class="field__label">Families</span>
+                <div class="toggle-group">
+                    <label class="toggle"><input type="checkbox" id="iso-deg0" />0°</label>
+                    <label class="toggle"><input type="checkbox" id="iso-deg30" />30°</label>
+                    <label class="toggle"><input type="checkbox" id="iso-deg150" />150°</label>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel__section" data-system="ratio">
+            <h2 class="section__title">Ratio Grid</h2>
+            <p class="field__hint" title="Ratio grid uses repeated numeric sequences to divide artboard evenly.">Use numeric sequences to create proportional divisions.</p>
+            <div class="field-group">
+                <label class="field__label" for="ratio-sequence">Sequence</label>
+                <select id="ratio-sequence" class="field__input">
+                    <option value="fibonacci">Fibonacci</option>
+                    <option value="custom">Custom</option>
+                </select>
+            </div>
+            <div class="field-group" id="ratio-custom-wrapper">
+                <label class="field__label" for="ratio-custom">Custom list</label>
+                <input id="ratio-custom" type="text" placeholder="1,1,2,3,5" class="field__input" />
+                <p class="field__hint">Comma-separated positive numbers.</p>
+            </div>
+            <div class="field-group field-group--split">
+                <label class="field__label" for="ratio-repeats-x">Repeats X</label>
+                <input id="ratio-repeats-x" type="number" min="1" step="1" class="field__input" />
+                <label class="field__label" for="ratio-repeats-y">Repeats Y</label>
+                <input id="ratio-repeats-y" type="number" min="1" step="1" class="field__input" />
+            </div>
+        </section>
+
+        <section class="panel__section">
+            <h2 class="section__title">Artboard Scope</h2>
+            <div class="scope-options">
+                <label class="scope-option"><input type="radio" name="scope" value="active" id="scope-active" />Active artboard</label>
+                <label class="scope-option"><input type="radio" name="scope" value="all" id="scope-all" />All artboards</label>
+                <div class="scope-option scope-option--selected">
+                    <label><input type="radio" name="scope" value="selected" id="scope-selected" />Selected…</label>
+                    <button type="button" id="select-artboards" class="mini-button">Choose</button>
+                    <span class="scope-count" id="selected-count"></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel__section">
+            <h2 class="section__title">Output</h2>
+            <div class="field-group">
+                <label class="toggle toggle--inline"><input type="checkbox" id="convert-guides" />Convert to guides</label>
+            </div>
+            <div class="field-group">
+                <label class="field__label" for="stroke-width">Stroke width (pt)</label>
+                <input id="stroke-width" type="number" min="0" step="0.05" class="field__input" />
+            </div>
+            <div class="field-group">
+                <label class="field__label" for="layer-name">Construction layer</label>
+                <input id="layer-name" type="text" class="field__input" />
+            </div>
+        </section>
+
+        <section class="panel__section panel__section--actions">
+            <button type="button" id="preview-btn" class="primary">Preview</button>
+            <button type="button" id="apply-btn" class="accent">Apply</button>
+            <button type="button" id="clear-preview-btn" class="ghost">Clear Preview</button>
+        </section>
+
+        <footer class="panel__footer">
+            <small>Creative Forge – Gridder Pro v1.0.0</small>
+        </footer>
+        <div id="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="modal hidden" id="artboard-modal" aria-hidden="true">
+        <div class="modal__backdrop" data-close="modal"></div>
+        <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <header class="modal__header">
+                <h3 id="modal-title">Select artboards</h3>
+            </header>
+            <div class="modal__body">
+                <ul id="artboard-list" class="modal__list"></ul>
+            </div>
+            <footer class="modal__footer">
+                <button type="button" class="ghost" id="modal-cancel" data-close="modal">Cancel</button>
+                <button type="button" class="primary" id="modal-apply">Save</button>
+            </footer>
+        </div>
+    </div>
+
+    <script src="js/bridge.js"></script>
+    <script src="js/panel.js"></script>
+</body>
+</html>

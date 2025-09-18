@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExtensionManifest Version="11.0" ExtensionBundleId="com.creativeforge.gridderpro" ExtensionBundleVersion="1.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <ExtensionList>
+        <Extension Id="com.creativeforge.gridderpro" Version="1.0.0"/>
+    </ExtensionList>
+    <ExecutionEnvironment>
+        <HostList>
+            <Host Name="ILST" Version="[27.0,30.99]"/>
+        </HostList>
+        <LocaleList>
+            <Locale Code="All"/>
+        </LocaleList>
+        <RequiredRuntimeList>
+            <RequiredRuntime Name="CSXS" Version="11.0"/>
+        </RequiredRuntimeList>
+    </ExecutionEnvironment>
+    <DispatchInfoList>
+        <Extension Id="com.creativeforge.gridderpro">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>index.html</MainPath>
+                    <ScriptPath>js/panel.js</ScriptPath>
+                    <CEFCommandLine/>
+                    <Icons>
+                        <Icon Type="Normal">assets/icon.png</Icon>
+                        <Icon Type="RollOver">assets/icon.png</Icon>
+                        <Icon Type="DarkNormal">assets/icon.png</Icon>
+                        <Icon Type="DarkRollOver">assets/icon.png</Icon>
+                    </Icons>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>true</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Panel</Type>
+                    <Menu>Gridder Pro</Menu>
+                    <Geometry>
+                        <Size>
+                            <Width>340</Width>
+                            <Height>520</Height>
+                        </Size>
+                        <MinSize>
+                            <Width>300</Width>
+                            <Height>420</Height>
+                        </MinSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+    </DispatchInfoList>
+</ExtensionManifest>
